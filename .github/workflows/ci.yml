@@ -1,0 +1,33 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  lint-scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Install Shellcheck
+        run: sudo apt-get install -y shellcheck
+
+      - name: Lint Bash Scripts
+        run: |
+          find ./scripts -name "*.sh" -print0 | xargs -0 shellcheck
+
+  validate-docker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Verify Docker Compose config
+        run: |
+          cd docker
+          docker compose config -q
+          echo "Docker compose configuration is valid."

@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wso2mi-deployment
+  labels:
+    app: wso2mi
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: wso2mi
+  template:
+    metadata:
+      labels:
+        app: wso2mi
+    spec:
+      containers:
+      - name: wso2mi
+        image: wso2/wso2mi:4.2.0
+        ports:
+        - containerPort: 8290
+        - containerPort: 8253
+        - containerPort: 9164
+        env:
+        - name: JAVA_OPTS
+          value: "-Xms256m -Xmx512m"
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "500m"
+          limits:
+            memory: "1Gi"
+            cpu: "1000m"
+        livenessProbe:
+          httpGet:
+            path: /management/
+            port: 9164
+          initialDelaySeconds: 60
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /management/
+            port: 9164
+          initialDelaySeconds: 30
+          periodSeconds: 10

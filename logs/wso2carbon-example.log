@@ -1,0 +1,17 @@
+TID: [-1234] [] [2026-05-09 10:15:20,123]  INFO {org.wso2.micro.integrator.initializer.utils.ConfigurationHolder} - Initializing Carbon Server ...
+TID: [-1234] [] [2026-05-09 10:15:20,456]  INFO {org.wso2.micro.integrator.initializer.utils.ConfigurationHolder} - Operating System : Linux 5.15.0-101-generic, amd64
+TID: [-1234] [] [2026-05-09 10:15:20,457]  INFO {org.wso2.micro.integrator.initializer.utils.ConfigurationHolder} - Java Home        : /opt/java/openjdk/jre
+TID: [-1234] [] [2026-05-09 10:15:20,457]  INFO {org.wso2.micro.integrator.initializer.utils.ConfigurationHolder} - Java Version     : 11.0.16
+TID: [-1234] [] [2026-05-09 10:15:20,458]  INFO {org.wso2.micro.integrator.initializer.utils.ConfigurationHolder} - Java VM          : OpenJDK 64-Bit Server VM 11.0.16+8,Eclipse Adoptium
+TID: [-1234] [] [2026-05-09 10:15:22,890]  INFO {org.wso2.micro.integrator.initializer.utils.ConfigurationHolder} - WSO2 Micro Integrator started in 2.767 sec
+TID: [-1234] [] [2026-05-09 10:15:23,100]  INFO {org.apache.synapse.transport.passthru.PassThroughHttpSSLListener} - Starting Pass-through HTTPS Listener...
+TID: [-1234] [] [2026-05-09 10:15:23,150]  INFO {org.apache.synapse.transport.passthru.PassThroughHttpSSLListener} - Pass-through HTTPS Listener started on 0.0.0.0:8253
+TID: [-1234] [] [2026-05-09 10:20:01,005] ERROR {org.apache.synapse.transport.passthru.TargetHandler} - I/O error: Connection refused to TargetHost: backend-service.local:8080
+TID: [-1234] [] [2026-05-09 10:20:01,006]  WARN {org.apache.synapse.endpoints.EndpointContext} - Endpoint : BackendEndpoint will be marked SUSPENDED as it failed
+TID: [-1234] [] [2026-05-09 10:45:12,333] ERROR {org.wso2.micro.integrator.core.internal.MicroIntegratorBaseServer} - OutOfMemoryError: Java heap space
+java.lang.OutOfMemoryError: Java heap space
+    at java.base/java.util.Arrays.copyOf(Arrays.java:3745)
+    at java.base/java.lang.AbstractStringBuilder.ensureCapacityInternal(AbstractStringBuilder.java:172)
+    at java.base/java.lang.AbstractStringBuilder.append(AbstractStringBuilder.java:538)
+    at java.base/java.lang.StringBuilder.append(StringBuilder.java:174)
+TID: [-1234] [] [2026-05-09 10:45:12,350]  FATAL {org.wso2.micro.integrator.core.internal.MicroIntegratorBaseServer} - Halting JVM due to OutOfMemoryError

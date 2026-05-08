@@ -1,0 +1,31 @@
+# IDE & OS Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+!logs/wso2carbon-example.log
+!logs/system-failure-simulation.log
+logs/*/*.log
+
+# Environment Variables
+.env
+.env.local
+
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Kubernetes
+kubeconfig*
+
+# Prometheus data
+monitoring/prometheus/data/
+
+# Grafana data
+monitoring/grafana/data/
